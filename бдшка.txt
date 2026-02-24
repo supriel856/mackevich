@@ -1,0 +1,50 @@
+CREATE DATABASE gymapp;
+USE gymapp;
+
+-- Таблица пользователей
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Таблица тренировок
+CREATE TABLE workouts (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    workout_name VARCHAR(100) NOT NULL,
+    duration_minutes INT,
+    calories_burned INT,
+    workout_date DATE,
+    notes TEXT,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Таблица заметок
+CREATE TABLE notes (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    title VARCHAR(200) NOT NULL,
+    content TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Таблица разовых тренировок (предлагаемых приложением)
+CREATE TABLE suggested_workouts (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    description TEXT,
+    duration_minutes INT,
+    difficulty VARCHAR(50),
+    exercises TEXT
+);
+
+-- Вставка предлагаемых тренировок
+INSERT INTO suggested_workouts (name, description, duration_minutes, difficulty, exercises) VALUES
+('Быстрая кардио', 'Интенсивная кардио тренировка для сжигания жира', 20, 'Средний', 'Бег на месте, Берпи, Скакалка, Джампинг джек'),
+('Силовая на всё тело', 'Базовая силовая тренировка', 45, 'Средний', 'Приседания, Отжимания, Выпады, Планка, Подтягивания'),
+('Утренняя зарядка', 'Легкая разминка для начала дня', 15, 'Легкий', 'Наклоны, Повороты, Махи руками, Растяжка'),
+('Интенсив для пресса', 'Тренировка для мышц кора', 25, 'Сложный', 'Скручивания, Ножницы, Велосипед, Подъем ног');
